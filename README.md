@@ -1,6 +1,6 @@
 # ELEC 425 Labs
 
-Lab work for ELEC 425: classic machine learning methods and a small neural network built from scratch.
+Lab work for ELEC 425: Machine Learning & Deep Learning
 
 **[LABS.md](LABS.md)** explains what each lab does, with diagrams and results.
 
