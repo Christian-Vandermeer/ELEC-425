@@ -50,4 +50,4 @@ python feedforward_net_sigmoid.py   # train the network, live plot
 
 ## Notes
 
-- Starter code and datasets were provided by the course.
+- Starter code and datasets were provided by, and are property of the course.
