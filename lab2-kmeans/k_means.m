@@ -39,44 +39,21 @@ old_membership = ones(n_sample, 1);
 show(X, old_membership, n_cluster, centres, 'Cluster centres initialized!')
 
 while true
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    % You need to add code here.
-    % Calculate squared Euclidean distances
-    % between every data point and every cluster centre.
-    % Please put your results in an 
-    % n_sample-by-n_cluster matrix named as "distance". 
-    % You may find the Matlab function pdist2 to be useful here. 
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    XXXXXX
+    % Squared Euclidean distance from every point to every centre
+    distance = pdist2(X, centres, 'squaredeuclidean');
     
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    % You need to add code here.
-    % E step: Assign data points to closest clusters.
-    % Specifically, for each data point, find closest 
-    % cluster centre, and assign the data point
-    % to that cluster.
-    % Save your assignment to the variable "membership", 
-    % which is an n_sample-by-1 vector and each row saves 
-    % the cluster membership of a datapoint.
-    % (See the description of "old_membership" as well.) 
-    % You should use here the "distance" computed above.
-    % You may find the function "min" useful here,
-    % but feel free not to use it and write whatever code
-    % you think can implement the above requirement.
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    XXXXXX
+    % E step: assign each point to its closest centre
+    [~, membership] = min(distance, [], 2);
     
     %Show the result of the E step.
     show(X, membership, n_cluster, centres, 'E step finished: Datapoints re-assigned!')
 
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    % You need to add code here.
-    % M step: Update cluster centres based on the new assignment.
-    % You need to use "membership" here.
-    % Save your new centres in variable "centres".
-    % You may find the function "mean" to be useful here.
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    XXXXXX
+    % M step: move each centre to the mean of its points
+    for i = 1:n_cluster
+        if any(membership == i)
+            centres(i, :) = mean(X(membership == i, :), 1);
+        end
+    end
     
     %Show the result of the M step.
     show(X, membership, n_cluster, centres, 'M step finished: Cluster centers updated!')

@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.io import loadmat
-from perceptron_incomplete import perceptron
+from perceptron import perceptron
 import random 
 
 if __name__=="__main__":
